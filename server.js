@@ -5,6 +5,7 @@ import connectDB from "./config/db.js";
 import seedAdmin from "./config/seedAdmin.js";
 import authRoutes from "./routes/authRoutes.js";
 import orderRoutes from "./routes/orderRoutes.js";
+import couponRoutes from "./routes/couponRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorHandler.js";
 
 dotenv.config();
@@ -18,6 +19,7 @@ app.use(express.json());
 
 app.use("/api/auth",   authRoutes);
 app.use("/api/orders", orderRoutes);
+app.use("/api/coupons", couponRoutes);
 
 app.get("/", (req, res) => res.json({ message: "HOC API running..." }));
 
