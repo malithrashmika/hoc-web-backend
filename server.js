@@ -6,6 +6,7 @@ import seedAdmin from "./config/seedAdmin.js";
 import authRoutes from "./routes/authRoutes.js";
 import orderRoutes from "./routes/orderRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorHandler.js";
+import notificationRoutes from "./routes/Notificationroutes.js";
 
 dotenv.config();
 connectDB().then(() => seedAdmin());
@@ -18,6 +19,7 @@ app.use(express.json());
 
 app.use("/api/auth",   authRoutes);
 app.use("/api/orders", orderRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 app.get("/", (req, res) => res.json({ message: "HOC API running..." }));
 
